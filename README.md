@@ -29,3 +29,13 @@ DOCKER_HUB_PASSWORD=... ./gradlew publishImage   # publishes rn2kmp/site
 
 The GitHub workflow runs the tests on every push and publishes the image from `main`. It needs the
 `DOCKER_HUB_PASSWORD` repository secret.
+
+## Deploy
+
+The Helm chart is in `helm/rn2kmp`. It runs `rn2kmp/site` and exposes `rn2kmp.dev` and `www.rn2kmp.dev` through an
+ingress, with the TLS secret `rn2kmp-tls`.
+
+```bash
+helm upgrade -i rn2kmp ./helm/rn2kmp            # add -n <namespace> to pick one
+kubectl rollout restart deploy rn2kmp           # to pick up a new `latest` image
+```

@@ -28,7 +28,16 @@ object Site {
      * The articles, published on Medium. Add them here, newest first:
      * `Article(title, description, "yyyy-MM-dd", "Author name", url)`.
      */
-    val articles = emptyList<Article>()
+    val articles = listOf(
+        Article(
+            title = "What a backend proxy taught us about migrating from React Native to Kotlin Multiplatform",
+            description = "How ControlResell moved its API from Express to Ktor in stages and used the same idea " +
+                "to integrate Compose screens into React Native.",
+            date = "2026-11-30",
+            author = "Nathan Fallet",
+            url = "https://nathanfallet.medium.com/what-a-backend-proxy-taught-us-about-migrating-from-react-native-to-kotlin-multiplatform-c21daf129b9f",
+        ),
+    )
 
     /**
      * Where each part of the project lives, in the order of the footer.

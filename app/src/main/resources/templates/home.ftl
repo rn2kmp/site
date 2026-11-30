@@ -19,11 +19,38 @@
             </div>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-            <div class="tile tile-rn"><img src="/img/react.svg" alt="" width="96" height="96"></div>
-            <svg class="hero-arrow" viewBox="0 0 64 24" width="64" height="24"><path d="M2 12h54M46 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div class="tile tile-kmp"><img src="/img/kotlin.svg" alt="" width="96" height="96"></div>
-            <svg class="sparks" viewBox="0 0 60 50" width="60" height="50"><path d="M4 22l-1-18M24 28L36 12M36 40l20-6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <div class="hero-visual">
+            <div class="hero-logos" aria-hidden="true">
+                <div class="tile tile-rn"><img src="/img/react.svg" alt="" width="96" height="96"></div>
+                <svg class="hero-arrow" viewBox="0 0 64 24" width="64" height="24"><path d="M2 12h54M46 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div class="tile tile-kmp"><img src="/img/kotlin.svg" alt="" width="96" height="96"></div>
+                <svg class="sparks" viewBox="0 0 60 50" width="60" height="50"><path d="M4 22l-1-18M24 28L36 12M36 40l20-6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+            </div>
+
+            <div class="hero-editor" data-hero-editor role="group" aria-label="RN2KMP code examples">
+                <div data-hero-example>
+                    <pre><code><span class="hero-editor-typing" style="--characters: 20">@ReactNativeFunction</span>
+<span class="tk-k">fun</span> <span class="hero-editor-symbol">sayHello</span>(name: <span class="tk-t">String</span>) =
+    <span class="tk-s">"Hello, $name!"</span></code></pre>
+                </div>
+                <div data-hero-example hidden>
+                    <pre><code><span class="hero-editor-typing" style="--characters: 21">@ReactNativeComponent</span>
+<span class="tk-a">@Composable</span>
+<span class="tk-k">fun</span> <span class="hero-editor-symbol">App</span>() {
+    Text(<span class="tk-s">"Hello from Compose"</span>)
+}</code></pre>
+                </div>
+                <div data-hero-example hidden>
+                    <pre><code><span class="hero-editor-typing hero-import-first" style="--characters: 24"><span class="tk-k">import</span> { <span class="hero-editor-symbol">App</span>, <span class="hero-editor-symbol">sayHello</span> }</span>
+<span class="hero-editor-typing hero-import-second" style="--characters: 29">  <span class="tk-k">from</span> <span class="tk-s">'react-native-shared'</span>;</span></code></pre>
+                </div>
+                <button class="hero-editor-playback" type="button" data-hero-playback aria-label="Pause code examples" hidden>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                        <path class="hero-icon-pause" fill="currentColor" d="M4 3h3v10H4zm5 0h3v10H9z"/>
+                        <path class="hero-icon-play" fill="currentColor" d="M5 3l8 5-8 5z"/>
+                    </svg>
+                </button>
+            </div>
         </div>
     </div>
 </section>

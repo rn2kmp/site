@@ -1,5 +1,5 @@
 ---
-title: Navigation and Fabric
+title: Navigation and Fabric in a React Native to KMP Migration
 nav: Navigation and Fabric
 description: Who controls what when React Native and Compose live in the same app, and how a Compose screen hands control back.
 order: 2

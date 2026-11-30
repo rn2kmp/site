@@ -75,7 +75,7 @@ private fun Page.toView(all: List<Page>): PageView {
             description = description,
             canonical = Site.BASE_URL + path,
             section = "/$section/",
-            snippets = listOf(breadcrumbSnippet(sectionTitles.getValue(section), "/$section/", this)),
+            snippets = listOf(breadcrumbSnippet(this, sectionPages)),
         ),
         title = title,
         description = description,
@@ -93,11 +93,15 @@ private fun Page.toView(all: List<Page>): PageView {
 
 private fun softwareSnippet() = """{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"${Site.NAME}","description":"${Site.DESCRIPTION}","codeRepository":"${Site.GITHUB_ORG}","programmingLanguage":"Kotlin","license":"https://www.apache.org/licenses/LICENSE-2.0"}"""
 
-private fun breadcrumbSnippet(sectionTitle: String, sectionPath: String, page: Page): String {
-    val items = buildList {
-        add(sectionTitle to sectionPath)
-        if (page.path != sectionPath) add(page.title to page.path)
-    }.mapIndexed { index, (name, path) ->
+private fun breadcrumbSnippet(page: Page, sectionPages: List<Page>): String {
+    val ancestors = sectionPages
+        .filter { page.path.startsWith(it.path) }
+        .sortedBy { it.path.length }
+        .map { entry ->
+            val label = if (entry.path == "/${page.section}/") sectionTitles.getValue(page.section) else entry.navTitle
+            label to entry.path
+        }
+    val items = (listOf("Home" to "/") + ancestors).mapIndexed { index, (name, path) ->
         """{"@type":"ListItem","position":${index + 1},"name":"${name.replace("\"", "'")}","item":"${Site.BASE_URL}$path"}"""
     }
     return """{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[${items.joinToString(",")}]}"""

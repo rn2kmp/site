@@ -25,6 +25,9 @@ object MarkdownPages {
     val files = listOf(
         "migration/index.md",
         "migration/navigation.md",
+        "migration/libraries/index.md",
+        "migration/libraries/axios-to-ktor.md",
+        "migration/libraries/vision-camera.md",
         "docs/index.md",
         "docs/quickstart.md",
         "docs/annotations.md",

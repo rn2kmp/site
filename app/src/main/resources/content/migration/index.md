@@ -1,5 +1,5 @@
 ---
-title: Migration guide
+title: React Native to Kotlin Multiplatform Migration Guide
 nav: The approach
 description: How to start moving a React Native app to Kotlin Multiplatform without pausing your releases.
 order: 1
@@ -42,6 +42,7 @@ A good first screen has most of these traits:
   server or on another platform are the best candidates: that code can move to `commonMain` without a UI.
 - **Visible, but not critical.** Pick something users notice but where a bug does not stop a purchase or a login.
 - **Few native dependencies.** A screen built around a native module you have not ported yet is a poor start.
+  Before choosing the screen, check [library alternatives](/migration/libraries/) for the dependencies it uses.
 
 Avoid starting with the root navigator, an authentication flow or a screen that every other screen reads from. They
 touch everything, so they are cheaper once the leaves are done.

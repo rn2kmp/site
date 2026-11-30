@@ -1,0 +1,104 @@
+package dev.rn2kmp.website.presentation.routes
+
+import dev.rn2kmp.website.data.Site
+import dev.rn2kmp.website.domain.Page
+import dev.rn2kmp.website.presentation.views.HomeView
+import dev.rn2kmp.website.presentation.views.LayoutView
+import dev.rn2kmp.website.presentation.views.PageView
+import dev.rn2kmp.website.presentation.views.toLink
+import io.ktor.http.*
+import io.ktor.server.freemarker.*
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
+
+private val sectionTitles = mapOf(
+    "migration" to "Migration",
+    "docs" to "Docs",
+    "examples" to "Examples",
+    "articles" to "Articles",
+)
+
+fun Route.pageRoutes(pages: List<Page>) {
+
+    get("/") {
+        call.respond(
+            FreeMarkerContent(
+                "home.ftl",
+                mapOf(
+                    "view" to HomeView(
+                        LayoutView(
+                            title = "${Site.NAME} — ${Site.TAGLINE}",
+                            description = Site.DESCRIPTION,
+                            canonical = "${Site.BASE_URL}/",
+                            section = "",
+                            snippets = listOf(softwareSnippet()),
+                        )
+                    )
+                )
+            )
+        )
+    }
+
+    pages.forEach { page ->
+        // The pages are served with a trailing slash, and the other form is kept alive with a redirect.
+        get(page.path.trimEnd('/')) {
+            call.respondRedirect(page.path, permanent = true)
+        }
+        get(page.path) {
+            call.respond(FreeMarkerContent(page.template, mapOf("view" to page.toView(pages))))
+        }
+    }
+
+    get("/sitemap.xml") {
+        val urls = listOf("${Site.BASE_URL}/") + pages.map { Site.BASE_URL + it.path }
+        call.respondText(contentType = ContentType.Text.Xml) {
+            buildString {
+                appendLine("""<?xml version="1.0" encoding="UTF-8"?>""")
+                appendLine("""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">""")
+                urls.forEach { appendLine("  <url><loc>$it</loc></url>") }
+                appendLine("</urlset>")
+            }
+        }
+    }
+}
+
+private fun Page.toView(all: List<Page>): PageView {
+    val sectionPages = all.filter { it.section == section }.sortedWith(compareBy({ it.order }, { it.path }))
+    // The sidebar and the previous/next links only make sense for sections that hold several pages.
+    val sequence = sectionPages.filter { it.template == "page.ftl" }
+    val position = sequence.indexOfFirst { it.path == path }
+    val articles = if (template == "articles.ftl") Site.articles else emptyList()
+
+    return PageView(
+        layout = LayoutView(
+            title = title,
+            description = description,
+            canonical = Site.BASE_URL + path,
+            section = "/$section/",
+            snippets = listOf(breadcrumbSnippet(sectionTitles.getValue(section), "/$section/", this)),
+        ),
+        title = title,
+        description = description,
+        html = html,
+        toc = toc,
+        sectionTitle = sectionTitles.getValue(section),
+        sectionPath = "/$section/",
+        siblings = if (sequence.size > 1 && section != "articles") sequence.map { it.toLink(it.path == path) } else emptyList(),
+        previous = if (section != "articles") sequence.getOrNull(position - 1)?.takeIf { position > 0 }?.toLink() else null,
+        next = if (section != "articles") sequence.getOrNull(position + 1)?.takeIf { position >= 0 }?.toLink() else null,
+        date = date,
+        articles = articles,
+    )
+}
+
+private fun softwareSnippet() = """{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"${Site.NAME}","description":"${Site.DESCRIPTION}","codeRepository":"${Site.GITHUB_ORG}","programmingLanguage":"Kotlin","license":"https://www.apache.org/licenses/LICENSE-2.0"}"""
+
+private fun breadcrumbSnippet(sectionTitle: String, sectionPath: String, page: Page): String {
+    val items = buildList {
+        add(sectionTitle to sectionPath)
+        if (page.path != sectionPath) add(page.title to page.path)
+    }.mapIndexed { index, (name, path) ->
+        """{"@type":"ListItem","position":${index + 1},"name":"${name.replace("\"", "'")}","item":"${Site.BASE_URL}$path"}"""
+    }
+    return """{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[${items.joinToString(",")}]}"""
+}

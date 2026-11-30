@@ -1,0 +1,48 @@
+package dev.rn2kmp.website.data
+
+/**
+ * Everything that identifies the project and is shared by the layout, the sitemap and the pages.
+ */
+object Site {
+    const val NAME = "RN2KMP"
+    const val TAGLINE = "Migrate your React Native app to Kotlin Multiplatform, one screen at a time."
+    const val DESCRIPTION =
+        "RN2KMP generates the bridge between Kotlin Multiplatform and React Native, so you can move an app " +
+                "to Compose Multiplatform one screen at a time, without a rewrite."
+    const val BASE_URL = "https://rn2kmp.dev"
+    const val GITHUB_ORG = "https://github.com/rn2kmp"
+
+    /**
+     * The main navigation. The path doubles as the prefix that marks the current section.
+     */
+    val nav
+        get() = listOfNotNull(
+            NavItem("Migration", "/migration/"),
+            NavItem("Docs", "/docs/"),
+            NavItem("Examples", "/examples/"),
+            // Shown once there is something to read.
+            NavItem("Articles", "/articles/").takeIf { articles.isNotEmpty() },
+        )
+
+    /**
+     * The articles, published on Medium. Add them here, newest first:
+     * `Article(title, description, "yyyy-MM-dd", "Author name", url)`.
+     */
+    val articles = emptyList<Article>()
+
+    /**
+     * Where each part of the project lives, in the order of the footer.
+     */
+    val repositories = listOf(
+        Repository("Demo", "$GITHUB_ORG/demo", "A React Native app and a Kotlin Multiplatform app, wired together."),
+        Repository("Gradle plugin", "$GITHUB_ORG/gradle-plugin", "Runs the compiler in your KMP project."),
+        Repository("Compiler", "$GITHUB_ORG/compiler", "Annotations, KSP processor and the three backends."),
+        Repository("This website", "$GITHUB_ORG/site", "Ktor and Freemarker, shipped as a Docker image."),
+    )
+}
+
+data class Article(val title: String, val description: String, val date: String, val author: String, val url: String)
+
+data class NavItem(val label: String, val path: String)
+
+data class Repository(val name: String, val url: String, val description: String)

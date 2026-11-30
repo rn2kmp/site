@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://rn2kmp.dev/sitemap.xml

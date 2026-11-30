@@ -1,0 +1,13 @@
+# Runs the website locally in a production-like container.
+#
+#   Build the image: ./gradlew :app:buildImage
+#         Start app: docker compose up app
+#          Stop all: docker compose down
+
+services:
+  app:
+    image: rn2kmp/site:latest
+    environment:
+      PORT: 8080
+    ports:
+      - '8080:8080'

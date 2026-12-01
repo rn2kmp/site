@@ -15,6 +15,7 @@ relies on before you switch.
 | React Native VisionCamera | [KMP Vision Camera](/ecosystem/camera/) | Permissions, capture, orientation and any frame processors or add-ons. |
 | AsyncStorage | [Multiplatform Settings or DataStore](/ecosystem/storage/) | Existing keys, defaults and how to migrate data from an installed app. |
 | Reanimated | [Compose animation APIs](/ecosystem/animations/) | Gestures, interruption, layout and transitions owned by the router. |
+| i18next / react-i18next | [Compose resources and native locale declarations](/ecosystem/localization/) | Translation coverage, the host’s app language list and matching locale behavior during rollout. |
 | Zustand | [StateFlow and a ViewModel](/migration/state-management/) | Where the state lives, who can write to it and whether you need persistence. This is a pattern rather than a single library. |
 | React Navigation | [Navigation Compose](https://kotlinlang.org/docs/multiplatform/compose-navigation.html) when the Kotlin app takes over routing | During coexistence, [keep global navigation in React Native](/migration/navigation/). Preserve route parameters, deep links and back behaviour at cutover. |
 

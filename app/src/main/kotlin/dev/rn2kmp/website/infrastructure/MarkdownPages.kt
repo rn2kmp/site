@@ -33,6 +33,7 @@ object MarkdownPages {
         "docs/annotations.md",
         "docs/how-it-works.md",
         "examples/index.md",
+        "skills/index.md",
         "articles/index.md",
     )
 

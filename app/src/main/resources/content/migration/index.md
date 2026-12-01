@@ -150,6 +150,8 @@ Test the update from a real previous release, not only a fresh install.
 
 ## Where to go next
 
+Working with Claude Code or Codex? [Install the migration skill](/skills/) to plan or move one screen with your agent.
+
 <div class="cards cards-3">
 <a class="card card-link" href="/migration/navigation/"><h3>Navigation and Fabric</h3><p>Who controls what when React Native and Compose live together.</p></a>
 <a class="card card-link" href="/docs/quickstart/"><h3>Add RN2KMP to your app</h3><p>Connect your own Kotlin module and React Native app.</p></a>

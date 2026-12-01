@@ -15,6 +15,7 @@ private val sectionTitles = mapOf(
     "migration" to "Migration",
     "docs" to "Docs",
     "examples" to "Examples",
+    "skills" to "Skills",
     "articles" to "Articles",
 )
 

@@ -39,12 +39,22 @@ class ApplicationTest {
     @Test
     fun `the launch pages exist`() = testApplication {
         application { testModule() }
-        val expected = listOf("/", "/migration/", "/migration/navigation/", "/docs/", "/docs/quickstart/", "/examples/", "/articles/")
+        val expected = listOf("/", "/migration/", "/migration/navigation/", "/docs/", "/docs/quickstart/", "/examples/", "/skills/", "/articles/")
         expected.forEach { path ->
             val response = client.get(path)
             assertEquals(HttpStatusCode.OK, response.status, path)
             assertContains(response.bodyAsText(), "<title>", message = path)
         }
+    }
+
+    @Test
+    fun `the skills page shows installation and is active in navigation`() = testApplication {
+        application { testModule() }
+        val body = client.get("/skills/").bodyAsText()
+        assertContains(body, "href=\"/skills/\" aria-current=\"true\">Skills")
+        assertContains(body.replace(Regex("<[^>]+>"), ""),
+            "npx skills add rn2kmp/skills --skill react-native-to-kmp -a claude-code -a codex -y")
+        assertContains(body, "https://github.com/rn2kmp/skills/blob/main/skills/react-native-to-kmp/SKILL.md")
     }
 
     @Test

@@ -20,6 +20,7 @@ object Site {
             NavItem("Migration", "/migration/"),
             NavItem("Docs", "/docs/"),
             NavItem("Examples", "/examples/"),
+            NavItem("Skills", "/skills/"),
             // Shown once there is something to read.
             NavItem("Articles", "/articles/").takeIf { articles.isNotEmpty() },
         )
@@ -47,6 +48,7 @@ object Site {
         Repository("Pokédex demo", "$GITHUB_ORG/demo-pokedex", "Switch screens incrementally while Expo Router keeps navigation."),
         Repository("Gradle plugin", "$GITHUB_ORG/gradle-plugin", "Runs the compiler in your KMP project."),
         Repository("Compiler", "$GITHUB_ORG/compiler", "Annotations, KSP processor and the three backends."),
+        Repository("Agent Skills", "$GITHUB_ORG/skills", "Migration workflows for coding agents."),
         Repository("This website", "$GITHUB_ORG/site", "Ktor and Freemarker, shipped as a Docker image."),
     )
 }

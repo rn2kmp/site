@@ -62,5 +62,5 @@ router, the back stack and the deep links stay in one place, and each migrated s
 
 ## Try it
 
-The [quickstart](/docs/quickstart/) generates this package from a clean clone, and the [demo](/examples/) is a project
-you can run.
+Run the [installation demo](/examples/#installation-demo) to see the generated package in use, or follow the
+[quickstart](/docs/quickstart/) to generate one for your own app.

@@ -1,5 +1,6 @@
 package dev.rn2kmp.website
 
+import dev.rn2kmp.website.infrastructure.GradlePluginVersion
 import dev.rn2kmp.website.infrastructure.MarkdownPages
 import dev.rn2kmp.website.presentation.config.configureErrorHandling
 import dev.rn2kmp.website.presentation.config.configureMonitoring
@@ -21,5 +22,5 @@ fun Application.module() {
     configureMonitoring()
     configureTemplating()
     configureErrorHandling()
-    configureRouting(pages)
+    configureRouting(pages, GradlePluginVersion()::latest)
 }

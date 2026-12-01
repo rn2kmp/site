@@ -90,9 +90,9 @@ fun Application.configureErrorHandling() {
     }
 }
 
-fun Application.configureRouting(pages: List<Page>) {
+fun Application.configureRouting(pages: List<Page>, gradlePluginVersion: suspend () -> String?) {
     routing {
-        pageRoutes(pages)
+        pageRoutes(pages, gradlePluginVersion)
 
         // robots.txt, images, the stylesheet and the video. They live in the resources, so the jar is the only
         // thing to ship.

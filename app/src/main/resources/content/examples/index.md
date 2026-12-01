@@ -1,25 +1,21 @@
 ---
-title: Run the demo
-nav: Run the demo
-description: Clone a ready-made React Native app that renders a Compose Multiplatform component, and run it.
+title: RN2KMP demos
+nav: Demos
+description: Run a minimal RN2KMP setup or a Pokédex that switches between React Native and Compose screens while keeping Expo Router in charge.
 ---
 
-One demo, kept small on purpose. Run it to see RN2KMP work before touching your own project. When you are ready to
-connect your own app, follow [Add RN2KMP to your app](/docs/quickstart/): it repeats the steps this demo went through.
-
-<div class="demo-card card">
-<div><h3>The source</h3><p>Everything on this page lives in one repository.</p><a class="chip" href="https://github.com/rn2kmp/demo">github.com/rn2kmp/demo</a></div>
+<div class="cards cards-2">
+<a class="card card-link" href="#installation-demo"><h3>Installation demo</h3><p>Call a Kotlin function and render a Compose component from a small Expo app.</p></a>
+<a class="card card-link" href="#migration-demo"><h3>Pokédex</h3><p>Switch the list and detail screens between React Native and Compose, and try Axios or Ktor.</p></a>
 </div>
 
-## What is in it
+Both demos need an Expo development build and the native tools for your platform. Use a JDK and the Android SDK for
+Android, or macOS with Xcode and CocoaPods for iOS. See the [quickstart requirements](/docs/quickstart/#requirements).
 
-| Folder | What it is |
-| --- | --- |
-| `react-native-app` | An Expo app, created with `create-expo-app`, reset to the default and prebuilt to have its own native projects. |
-| `kotlin-multiplatform-app` | A Kotlin Multiplatform app created from the IntelliJ IDEA or Android Studio template, with the rn2kmp plugin applied to its `shared` module. |
+## Installation demo
 
-The `shared` module exports a `sayHello` function and an `App` composable. The Expo app imports both from the
-generated package:
+The `shared` Kotlin Multiplatform module exports a `sayHello` function and an `App` composable. The Expo app imports
+both from the generated npm package.
 
 ```tsx
 import { StyleSheet } from "react-native";
@@ -38,55 +34,56 @@ const styles = StyleSheet.create({
 });
 ```
 
-## What it proves
+The app logs `Hello, World!` and shows the Compose component inside its React Native screen.
 
-- A **Kotlin function** is called from TypeScript like any other function.
-- A **Compose Multiplatform screen** renders inside a React Native route, and takes React Native layout props such
-  as `style`.
-- The generated package is **installed like any npm package**, and the Android and iOS builds compile the Kotlin
-  code for you.
-
-It does not yet show a list and detail flow between React Native and Compose, or a rollback between the two
-versions of a screen. Those are described in the [navigation page](/migration/navigation/) as a pattern, and will get
-their own example.
-
-## Run it
-
-Pinned to the revision the versions below belong to:
+### Run the installation demo
 
 ```bash
 git clone https://github.com/rn2kmp/demo
-cd demo
-git checkout 805550d
-cd kotlin-multiplatform-app
-./gradlew generateReactNativeBindings
+cd demo/kotlin-multiplatform-app
+./gradlew :shared:generateReactNativeBindings
 
 cd ../react-native-app
-npm install ./packages/kotlin-multiplatform-app
+npm install
 npm run ios       # or: npm run android
 ```
 
-**Expected result:** the app starts, logs `Hello, World!` from the Kotlin function, and shows the Compose screen
-inside the React Native view.
+[Installation demo repository](https://github.com/rn2kmp/demo) · [Plugin version used by the demo](https://github.com/rn2kmp/demo/blob/main/kotlin-multiplatform-app/shared/build.gradle.kts)
 
-### What it was built with
+## Migration demo
 
-Revision [`805550d`](https://github.com/rn2kmp/demo/tree/805550d13205dfeddc77c4c8a4b7f242c2022c12) of the demo.
+The **Pokédex** uses Expo Router for its list, detail and settings routes. Open **Settings** from the list header to
+choose the UI and HTTP client independently for the **List screen** and **Detail screen**. The app remembers your
+choices.
 
-| Tool | Version |
-| --- | --- |
-| rn2kmp Gradle plugin | `0.1.0` |
-| React Native / Expo SDK / React | `0.88.1` / `~58.1.0` / `19.3.0` |
-| Kotlin / Compose Multiplatform | `2.4.21` / `1.12.2` |
-| Android Gradle Plugin / Gradle | `9.1.1` / `9.5.1` |
+| Screen UI | HTTP client | Where the request runs |
+| --- | --- | --- |
+| React Native | Axios | In JavaScript through `pokenode-ts`. |
+| React Native | Ktor | In Kotlin through an RN2KMP-exported function. |
+| Compose Multiplatform | Ktor only | In Kotlin, from the Compose screen's data layer. The app disables Axios for that screen. |
 
-You need the usual native toolchains: a JDK for Gradle and the Android SDK for `npm run android`, Xcode and CocoaPods
-for `npm run ios` (macOS only). The demo does not pin a Node or JDK version.
+Try keeping the list in React Native and switching the detail to **KMP (Compose)**. Open a Pokémon, go back, then
+switch the list to Compose too. A tap on the Compose list emits `onPokemonClick(id)`, and Expo Router still opens
+`/pokemon/[id]`. Switching either screen back to React Native keeps the same routes. The
+[navigation guide](/migration/navigation/) explains this boundary.
 
-The [requirements](/docs/quickstart/#requirements) and the list of build failures are on the other page. The demo's
-[README](https://github.com/rn2kmp/demo#readme) explains how each step was created.
+### Run the Pokédex
 
-## Next
+```bash
+git clone https://github.com/rn2kmp/demo-pokedex
+cd demo-pokedex/kotlin-multiplatform-app
+./gradlew :shared:generateReactNativeBindings
 
-Connect your own app: [Add RN2KMP to your app](/docs/quickstart/). Or decide what to move first:
-[pick your first screen](/migration/#choose-the-first-screen).
+cd ../react-native-app
+npm install
+npm run ios       # or: npm run android
+```
+
+The repository also includes a standalone Compose app with Navigation 3 so you can run the list and detail without
+the React Native shell. Its README has the separate setup steps.
+
+[Pokédex repository](https://github.com/rn2kmp/demo-pokedex) · [Plugin version used by the Pokédex](https://github.com/rn2kmp/demo-pokedex/blob/main/kotlin-multiplatform-app/shared/build.gradle.kts)
+
+## Bring it to your app
+
+[Add RN2KMP to your app](/docs/quickstart/) or [choose the first screen to migrate](/migration/#choose-the-first-screen).

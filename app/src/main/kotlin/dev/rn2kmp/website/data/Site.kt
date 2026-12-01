@@ -43,7 +43,8 @@ object Site {
      * Where each part of the project lives, in the order of the footer.
      */
     val repositories = listOf(
-        Repository("Demo", "$GITHUB_ORG/demo", "A React Native app and a Kotlin Multiplatform app, wired together."),
+        Repository("Installation demo", "$GITHUB_ORG/demo", "A Kotlin function and a Compose component in Expo."),
+        Repository("Pokédex demo", "$GITHUB_ORG/demo-pokedex", "Switch screens incrementally while Expo Router keeps navigation."),
         Repository("Gradle plugin", "$GITHUB_ORG/gradle-plugin", "Runs the compiler in your KMP project."),
         Repository("Compiler", "$GITHUB_ORG/compiler", "Annotations, KSP processor and the three backends."),
         Repository("This website", "$GITHUB_ORG/site", "Ktor and Freemarker, shipped as a Docker image."),

@@ -29,8 +29,8 @@ stack** at any moment. RN2KMP gives a simple answer: React Native does, and Comp
 </div>
 
 The boundary is the Fabric component. RN2KMP generates a React Native component for each
-`@ReactNativeComponent`, and a host on each platform (a `ComposeView` on Android, a `ComposeUIViewController` on
-iOS) that puts your composable inside that view. React Native sets the props on the host, and the host recomposes
+`@ReactNativeComponent`, and a host on each platform (a `FrameLayout` containing a `ComposeView` on Android, a
+`ComposeUIViewController` on iOS) that puts your composable inside that view. React Native sets the props on the host, and the host recomposes
 the composable.
 
 ## How the pieces connect
@@ -92,8 +92,9 @@ export default function Detail() {
 <div class="callout callout-warn">
 <strong>This pattern is a recommendation</strong>
 The compiler guarantees that <code>() -&gt; Unit</code> callbacks of a component become events, and that parameters
-become props. The routing code above is ordinary Expo Router code, not something RN2KMP generates. The
-<a href="/examples/">demo</a> does not include a list and detail flow yet.
+become props. The routing code above is ordinary Expo Router code. In the
+<a href="/examples/#migration-demo">Pokédex demo</a>, the Compose list emits <code>onPokemonClick(id)</code>, and
+Expo Router opens the detail route. Settings lets you switch either screen between React Native and Compose.
 </div>
 
 ## Opening the detail from a deep link

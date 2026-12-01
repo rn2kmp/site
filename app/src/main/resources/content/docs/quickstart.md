@@ -6,8 +6,8 @@ order: 2
 ---
 
 This page connects **your own** Kotlin Multiplatform module to **your own** React Native app. Want to see it work
-first, without touching your project? [Run the demo](/examples/) instead: it is a ready-made pair of apps, and every
-step below was done in it. To understand why the migration is organised this way, read the
+first, without touching your project? [Run the installation demo](/examples/#installation-demo), which has both
+projects wired together. To understand why the migration is organised this way, read the
 [migration guide](/migration/).
 
 **Result:** your React Native app renders a Compose component you wrote, and calls a Kotlin function, through one
@@ -23,23 +23,6 @@ generated npm package.
 - A **React Native app on the New Architecture**, version 0.82 or later. With Expo, use a development build: Expo Go
   cannot load native code.
 - `mavenCentral()` declared in your repositories: the plugin resolves its annotations and KSP processor from them.
-
-### Versions used by the demo
-
-These are the versions the [demo](/examples/) is built with, at commit
-[`805550d`](https://github.com/rn2kmp/demo/tree/805550d13205dfeddc77c4c8a4b7f242c2022c12). They are a known
-starting point, not a minimum.
-
-| Tool | Version |
-| --- | --- |
-| rn2kmp Gradle plugin | `0.1.0` |
-| React Native | `0.88.1` |
-| Expo SDK | `~58.1.0` |
-| React | `19.3.0` |
-| Kotlin (Kotlin Multiplatform app) | `2.4.21` |
-| Compose Multiplatform | `1.12.2` |
-| Android Gradle Plugin | `9.1.1` |
-| Gradle (Kotlin Multiplatform app) | `9.5.1` |
 
 ## 1. Lay out the two projects
 
@@ -58,7 +41,9 @@ is explained in the plugin README.
 
 ## 2. Apply the plugin
 
-At the top of `kmp/shared/build.gradle.kts`:
+Apply the [published RN2KMP Gradle plugin on Maven Central](https://central.sonatype.com/artifact/dev.rn2kmp/dev.rn2kmp.gradle.plugin)
+at the top of `kmp/shared/build.gradle.kts`. If the version is unavailable in the snippet, replace
+`REPLACE_WITH_VERSION` with a release from Maven Central.
 
 ```kotlin
 plugins {
@@ -66,7 +51,7 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    id("dev.rn2kmp") version "0.1.0"
+    id("dev.rn2kmp") version "{{rn2kmpGradlePluginVersion}}"
 }
 ```
 
@@ -148,7 +133,7 @@ npx expo install expo-build-properties
 
 ## 6. Use it
 
-The import name is the `packageName` from step 2. The [demo](/examples/) keeps the default name, so it imports from
+The import name is the `packageName` from step 2. The [installation demo](/examples/#installation-demo) keeps the default name, so it imports from
 `react-native-shared`.
 
 ```tsx

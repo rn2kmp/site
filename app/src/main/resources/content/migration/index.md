@@ -8,7 +8,7 @@ order: 1
 You do not need a rewrite. RN2KMP lets a React Native app render **Compose Multiplatform screens** and call **Kotlin
 Multiplatform code**, so the app keeps shipping while screens move over one at a time. This guide is about the
 decisions. The commands are in the [quickstart](/docs/quickstart/), and a working project is the
-[demo](/examples/).
+[Pokédex demo](/examples/#migration-demo).
 
 <div class="callout">
 <strong>The rule of thumb</strong>
@@ -153,5 +153,5 @@ Test the update from a real previous release, not only a fresh install.
 <div class="cards cards-3">
 <a class="card card-link" href="/migration/navigation/"><h3>Navigation and Fabric</h3><p>Who controls what when React Native and Compose live together.</p></a>
 <a class="card card-link" href="/docs/quickstart/"><h3>Add RN2KMP to your app</h3><p>Connect your own Kotlin module and React Native app.</p></a>
-<a class="card card-link" href="/examples/"><h3>Run the demo</h3><p>A ready-made project to run, and read.</p></a>
+<a class="card card-link" href="/examples/#migration-demo"><h3>Run the Pokédex</h3><p>Switch the list and detail screens independently while React Native keeps navigation.</p></a>
 </div>

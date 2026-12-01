@@ -18,7 +18,10 @@ private val sectionTitles = mapOf(
     "articles" to "Articles",
 )
 
-fun Route.pageRoutes(pages: List<Page>) {
+// The Markdown and its syntax highlighting stay pre-rendered. Only the version is substituted per request.
+private const val GRADLE_PLUGIN_VERSION_PLACEHOLDER = "{{rn2kmpGradlePluginVersion}}"
+
+fun Route.pageRoutes(pages: List<Page>, gradlePluginVersion: suspend () -> String?) {
 
     get("/") {
         call.respond(
@@ -45,7 +48,14 @@ fun Route.pageRoutes(pages: List<Page>) {
             call.respondRedirect(page.path, permanent = true)
         }
         get(page.path) {
-            call.respond(FreeMarkerContent(page.template, mapOf("view" to page.toView(pages))))
+            val view = page.toView(pages)
+            val resolvedView = if (GRADLE_PLUGIN_VERSION_PLACEHOLDER in view.html) {
+                val version = gradlePluginVersion() ?: "REPLACE_WITH_VERSION"
+                view.copy(html = view.html.replace(GRADLE_PLUGIN_VERSION_PLACEHOLDER, version))
+            } else {
+                view
+            }
+            call.respond(FreeMarkerContent(page.template, mapOf("view" to resolvedView)))
         }
     }
 

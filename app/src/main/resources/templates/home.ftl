@@ -14,7 +14,7 @@
                 Multiplatform at your own pace, without a rewrite.
             </p>
             <div class="actions">
-                <a class="btn btn-primary" href="/examples/">Try the demo <span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary" href="/examples/">Try the demos <span aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="/migration/">Read the migration guide</a>
             </div>
         </div>
@@ -61,21 +61,20 @@
             <p class="eyebrow">The proof</p>
             <h2>A Compose screen, inside a React Native app.</h2>
             <p>
-                The demo is a plain Expo app and a plain Kotlin Multiplatform app. A Gradle task links them: Kotlin
-                functions become TypeScript functions, and <code>@Composable</code> functions become React components.
-                It is small on purpose: run it in a few commands and see the result.
+                Start with a Kotlin function and a Compose component in Expo, or run the Pokédex to see how individual
+                screens can move to Compose while React Native keeps navigation.
             </p>
         </div>
-        <div class="proof">
+        <div class="cards cards-2">
             <div class="proof-side card">
-                <h3>What the demo shows today</h3>
-                <ul class="checks">
-                    <li>A Kotlin function, <code>sayHello</code>, called from TypeScript</li>
-                    <li>A Compose screen rendered inside a React Native route</li>
-                    <li>One Gradle task, one <code>npm install</code>, one import</li>
-                </ul>
-                <p class="proof-note">Not in the demo yet: a React Native list opening a Compose detail and coming back. The diagram below describes that flow.</p>
-                <a class="more" href="/examples/">Run the demo →</a>
+                <h3>Installation demo</h3>
+                <p>Call <code>sayHello</code> from TypeScript and render a Compose component through the generated npm package.</p>
+                <a class="more" href="/examples/#installation-demo">Run the installation demo →</a>
+            </div>
+            <div class="proof-side card">
+                <h3>Pokédex migration demo</h3>
+                <p>Switch the list and detail screens between React Native and Compose, and see how Expo Router keeps the same routes.</p>
+                <a class="more" href="/examples/#migration-demo">Run the Pokédex →</a>
             </div>
         </div>
     </div>
@@ -125,8 +124,8 @@
         <div class="cards cards-3">
             <a class="card card-link" href="/examples/">
                 <span class="icon">1</span>
-                <h3>Run the demo</h3>
-                <p>Clone a ready-made React Native app that renders a Compose component, and run it.</p>
+                <h3>Run the demos</h3>
+                <p>Try the minimal setup or explore a list-to-detail migration in the Pokédex.</p>
             </a>
             <a class="card card-link" href="/docs/quickstart/">
                 <span class="icon">2</span>
@@ -145,7 +144,7 @@
 <section class="section" id="join">
     <div class="wrap">
         <div class="join">
-            <p>Everything is open source. Read the code, try the demo, and open an issue or a pull request.</p>
+            <p>Everything is open source. Read the code, try the demos, and open an issue or a pull request.</p>
             <a class="btn btn-primary" href="${orgUrl}">View on GitHub <span aria-hidden="true">→</span></a>
         </div>
     </div>

@@ -14,12 +14,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-private fun Application.testModule() {
+private fun Application.testModule(gradlePluginVersion: suspend () -> String? = { null }) {
     val pages = MarkdownPages.loadAll()
     configureMonitoring()
     configureTemplating()
     configureErrorHandling()
-    configureRouting(pages)
+    configureRouting(pages, gradlePluginVersion)
 }
 
 class ApplicationTest {
@@ -48,11 +48,46 @@ class ApplicationTest {
     }
 
     @Test
+    fun `the quickstart uses the published plugin version and examples link to both demo repositories`() = testApplication {
+        var lookups = 0
+        application {
+            testModule {
+                lookups++
+                "1.2.3"
+            }
+        }
+
+        val examples = client.get("/examples/").bodyAsText()
+        assertContains(examples, "id=\"installation-demo\"")
+        assertContains(examples, "id=\"migration-demo\"")
+        assertContains(examples, "https://github.com/rn2kmp/demo/blob/main/kotlin-multiplatform-app/shared/build.gradle.kts")
+        assertContains(examples, "https://github.com/rn2kmp/demo-pokedex/blob/main/kotlin-multiplatform-app/shared/build.gradle.kts")
+        assertEquals(0, lookups)
+
+        val quickstart = client.get("/docs/quickstart/").bodyAsText()
+        assertContains(quickstart, "&quot;1.2.3&quot;")
+        assertFalse(quickstart.contains("{{rn2kmpGradlePluginVersion}}"))
+        assertEquals(1, lookups)
+    }
+
+    @Test
+    fun `the quickstart links to a published release when Central is unavailable`() = testApplication {
+        application { testModule() }
+        val response = client.get("/docs/quickstart/")
+        assertEquals(HttpStatusCode.OK, response.status)
+        val body = response.bodyAsText()
+        assertContains(body, "&quot;REPLACE_WITH_VERSION&quot;")
+        assertContains(body, "https://central.sonatype.com/artifact/dev.rn2kmp/dev.rn2kmp.gradle.plugin")
+    }
+
+    @Test
     fun `the home page makes the promise and has both calls to action`() = testApplication {
         application { testModule() }
         val body = client.get("/").bodyAsText()
         assertContains(body, "one screen at a time")
-        assertContains(body, "Try the demo")
+        assertContains(body, "Try the demos")
+        assertContains(body, "/examples/#installation-demo")
+        assertContains(body, "/examples/#migration-demo")
         assertContains(body, "Read the migration guide")
         assertContains(body, "/img/react.svg")
         assertContains(body, "/img/kotlin.svg")

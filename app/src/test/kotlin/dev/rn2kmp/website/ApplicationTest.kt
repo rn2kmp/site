@@ -52,8 +52,7 @@ class ApplicationTest {
         application { testModule() }
         val body = client.get("/skills/").bodyAsText()
         assertContains(body, "href=\"/skills/\" aria-current=\"true\">Skills")
-        assertContains(body.replace(Regex("<[^>]+>"), ""),
-            "npx skills add rn2kmp/skills --skill react-native-to-kmp -a claude-code -a codex -y")
+        assertContains(body.replace(Regex("<[^>]+>"), ""), "npx skills add rn2kmp/skills")
         assertContains(body, "https://github.com/rn2kmp/skills/blob/main/skills/react-native-to-kmp/SKILL.md")
     }
 

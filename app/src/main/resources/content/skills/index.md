@@ -9,10 +9,8 @@ description: Give Claude Code or Codex a workflow for migrating one React Native
 From the React Native project you want to migrate, run:
 
 ```bash
-npx skills add rn2kmp/skills --skill react-native-to-kmp -a claude-code -a codex -y
+npx skills add rn2kmp/skills
 ```
-
-Keep the `-a` option for the agent you use. Add `-g` to install the skill for all your projects.
 
 ## Migrate a screen
 

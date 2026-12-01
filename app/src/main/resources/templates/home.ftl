@@ -151,6 +151,16 @@
                 <p>Pick the first screen, keep React Native navigation, ship the slice and plan the way back.</p>
             </a>
         </div>
+        <div class="skills-install">
+            <h3><a class="more" href="/skills/">Or start migrating with your favorite agent</a></h3>
+            <figure class="code">
+                <figcaption>
+                    <span>bash</span>
+                    <button class="copy" type="button" data-copy>Copy</button>
+                </figcaption>
+                <pre><code>npx skills add rn2kmp/skills</code></pre>
+            </figure>
+        </div>
     </div>
 </section>
 

@@ -344,6 +344,8 @@ figure.code { margin: 1.5rem 0; border-radius: var(--radius-sm); border: 1px sol
 figure.code figcaption { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 0.5rem 0.4rem 1rem; border-bottom: 1px solid var(--line); background: rgba(166, 107, 255, 0.07); font-family: var(--mono); font-size: 0.74rem; color: var(--fg-faint); text-transform: lowercase; }
 .copy { font: inherit; font-family: var(--sans); font-size: 0.78rem; color: var(--fg-muted); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 0.2rem 0.65rem; cursor: pointer; }
 .copy:hover { color: var(--fg); border-color: rgba(190, 170, 255, 0.45); }
+.skills-install { max-width: 32rem; margin-top: 2rem; }
+.skills-install figure.code { margin: 0.75rem 0 0; }
 figure.code pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font-size: 0.88rem; line-height: 1.6; tab-size: 4; }
 figure.code code { background: none; border: 0; padding: 0; font-size: inherit; color: #e6e0ff; overflow-wrap: normal; }
 .tk-c { color: #7f78a8; font-style: italic; }

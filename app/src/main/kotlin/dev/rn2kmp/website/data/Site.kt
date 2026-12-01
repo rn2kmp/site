@@ -39,6 +39,14 @@ object Site {
      */
     val articles = listOf(
         Article(
+            title = "Who owns navigation during a React Native to Kotlin Multiplatform migration?",
+            description = "The Pokédex shows how to switch a detail screen from React Native to Compose and back " +
+                "while Expo Router keeps the same route and back stack.",
+            date = "2026-12-01",
+            author = "Nathan Fallet",
+            url = "https://nathanfallet.medium.com/who-owns-navigation-during-a-react-native-to-kotlin-multiplatform-migration-d74297e3aec6",
+        ),
+        Article(
             title = "What a backend proxy taught us about migrating from React Native to Kotlin Multiplatform",
             description = "How ControlResell moved its API from Express to Ktor in stages and used the same idea " +
                 "to integrate Compose screens into React Native.",

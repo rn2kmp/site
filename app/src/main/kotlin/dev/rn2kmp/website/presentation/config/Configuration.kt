@@ -37,7 +37,7 @@ fun Application.configureTemplating() {
         templateLoader = ClassTemplateLoader(this::class.java.classLoader, "templates")
         outputFormat = HTMLOutputFormat.INSTANCE
         setSharedVariable("assets", assetVersion)
-        setSharedVariable("site", SiteView(Site.nav, Site.repositories))
+        setSharedVariable("site", SiteView(Site.nav, Site.footerNav, Site.repositories))
         setSharedVariable("orgUrl", Site.GITHUB_ORG)
     }
 }

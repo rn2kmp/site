@@ -39,7 +39,7 @@ class ApplicationTest {
     @Test
     fun `the launch pages exist`() = testApplication {
         application { testModule() }
-        val expected = listOf("/", "/migration/", "/migration/navigation/", "/docs/", "/docs/quickstart/", "/examples/", "/skills/", "/articles/")
+        val expected = listOf("/") + pages.map { it.path }
         expected.forEach { path ->
             val response = client.get(path)
             assertEquals(HttpStatusCode.OK, response.status, path)
@@ -58,7 +58,7 @@ class ApplicationTest {
     }
 
     @Test
-    fun `the quickstart uses the published plugin version and examples link to both demo repositories`() = testApplication {
+    fun `the installation page uses the published plugin version and examples link to both demo repositories`() = testApplication {
         var lookups = 0
         application {
             testModule {
@@ -74,16 +74,16 @@ class ApplicationTest {
         assertContains(examples, "https://github.com/rn2kmp/demo-pokedex/blob/main/kotlin-multiplatform-app/shared/build.gradle.kts")
         assertEquals(0, lookups)
 
-        val quickstart = client.get("/docs/quickstart/").bodyAsText()
-        assertContains(quickstart, "&quot;1.2.3&quot;")
-        assertFalse(quickstart.contains("{{rn2kmpGradlePluginVersion}}"))
+        val installation = client.get("/docs/installation/").bodyAsText()
+        assertContains(installation, "&quot;1.2.3&quot;")
+        assertFalse(installation.contains("{{rn2kmpGradlePluginVersion}}"))
         assertEquals(1, lookups)
     }
 
     @Test
-    fun `the quickstart links to a published release when Central is unavailable`() = testApplication {
+    fun `the installation page links to a published release when Central is unavailable`() = testApplication {
         application { testModule() }
-        val response = client.get("/docs/quickstart/")
+        val response = client.get("/docs/installation/")
         assertEquals(HttpStatusCode.OK, response.status)
         val body = response.bodyAsText()
         assertContains(body, "&quot;REPLACE_WITH_VERSION&quot;")
@@ -107,9 +107,9 @@ class ApplicationTest {
     fun `a page without trailing slash redirects to the canonical one`() = testApplication {
         application { testModule() }
         val client = createClient { followRedirects = false }
-        val response = client.get("/docs/quickstart")
+        val response = client.get("/docs/installation")
         assertEquals(HttpStatusCode.MovedPermanently, response.status)
-        assertEquals("/docs/quickstart/", response.headers[HttpHeaders.Location])
+        assertEquals("/docs/installation/", response.headers[HttpHeaders.Location])
     }
 
     @Test
@@ -140,7 +140,7 @@ class ApplicationTest {
         val paths = pages.associateBy { it.path }
         val link = Regex("""href="(/[^"#]*)(?:#([^"]*))?"""")
         val markdownLink = Regex("""\]\((/[^)#]*)(?:#([^)]*))?\)""")
-        val known = setOf("/", "/migration/", "/docs/", "/examples/", "/articles/")
+        val known = setOf("/")
         MarkdownPages.files.forEach { file ->
             val page = MarkdownPages.load(file)
             val source = MarkdownPages::class.java.classLoader.getResourceAsStream("content/$file")!!

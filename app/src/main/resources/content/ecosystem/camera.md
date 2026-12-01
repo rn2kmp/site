@@ -1,8 +1,8 @@
 ---
 title: React Native VisionCamera Alternative for Kotlin Multiplatform
-nav: VisionCamera to KMP
+nav: Camera
 description: Move a React Native VisionCamera screen to KMP Vision Camera and check permissions, capture, orientation and frame processing on iOS and Android.
-order: 5
+order: 2
 ---
 
 [KMP Vision Camera](https://github.com/nathanfallet/kmp-vision-camera) is an independent Kotlin Multiplatform port of
@@ -33,6 +33,6 @@ working API examples.
    receives the same result and that the camera releases when the route closes.
 
 See [Navigation and Fabric](/migration/navigation/) for the host route and event pattern, and
-[the migration guide](/migration/#plan-the-way-back) for switching back to the original screen.
+[the migration guide](/migration/screens/#plan-the-way-back) for switching back to the original screen.
 
-[See all library alternatives](/migration/libraries/)
+[See all library alternatives](/ecosystem/)

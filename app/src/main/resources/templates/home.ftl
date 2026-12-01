@@ -127,7 +127,7 @@
                 <h3>Run the demos</h3>
                 <p>Try the minimal setup or explore a list-to-detail migration in the Pokédex.</p>
             </a>
-            <a class="card card-link" href="/docs/quickstart/">
+            <a class="card card-link" href="/docs/getting-started/">
                 <span class="icon">2</span>
                 <h3>Add RN2KMP to your app</h3>
                 <p>Connect your own Kotlin Multiplatform module and React Native app, from the requirements to the build.</p>

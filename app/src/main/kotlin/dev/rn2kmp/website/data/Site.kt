@@ -19,10 +19,18 @@ object Site {
         get() = listOfNotNull(
             NavItem("Migration", "/migration/"),
             NavItem("Docs", "/docs/"),
+            NavItem("Ecosystem", "/ecosystem/"),
             NavItem("Examples", "/examples/"),
             NavItem("Skills", "/skills/"),
             // Shown once there is something to read.
-            NavItem("Articles", "/articles/").takeIf { articles.isNotEmpty() },
+            NavItem("Blog", "/blog/").takeIf { articles.isNotEmpty() },
+        )
+
+    val footerNav
+        get() = nav + listOf(
+            NavItem("Benchmarks", "/benchmarks/"),
+            NavItem("Case studies", "/case-studies/"),
+            NavItem("Changelog", "/changelog/"),
         )
 
     /**

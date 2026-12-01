@@ -401,11 +401,14 @@ figure.code code { background: none; border: 0; padding: 0; font-size: inherit; 
     .footer-brand { grid-column: 1 / -1; }
 }
 
-@media (max-width: 640px) {
-    body { font-size: 16px; }
+@media (max-width: 780px) {
     .site-header .wrap { flex-wrap: wrap; gap: 0.25rem 1rem; padding-top: 0.6rem; padding-bottom: 0.4rem; }
     .site-header .btn { margin-left: auto; }
     .nav { order: 3; width: 100%; margin-left: -0.5rem; overflow-x: auto; }
+}
+
+@media (max-width: 640px) {
+    body { font-size: 16px; }
     .cards-4 { grid-template-columns: minmax(0, 1fr); }
     .pager { grid-template-columns: 1fr; }
     .pager-next { grid-column: auto; }

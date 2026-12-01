@@ -9,8 +9,12 @@ The documentation covers the commands. For the decisions behind a migration, rea
 [migration guide](/migration/). For projects to run, see the [demos](/examples/).
 
 <div class="cards cards-2">
-<a class="card card-link" href="/docs/quickstart/"><h3>Add RN2KMP to your app</h3><p>Requirements, versions, and every command from a clean clone to a running app, with the first things to check when the build fails.</p></a>
-<a class="card card-link" href="/docs/annotations/"><h3>Annotations and types</h3><p>What you can export, and how each Kotlin type appears in TypeScript.</p></a>
+<a class="card card-link" href="/docs/getting-started/"><h3>Getting started</h3><p>Set up the two projects and run your first exports.</p></a>
+<a class="card card-link" href="/docs/installation/"><h3>Installation</h3><p>Apply the Gradle plugin and install the generated package.</p></a>
+<a class="card card-link" href="/docs/annotations/"><h3>Annotations</h3><p>Export functions, types and Compose components.</p></a>
+<a class="card card-link" href="/docs/supported-types/"><h3>Supported types</h3><p>Look up Kotlin-to-TypeScript mappings and compiler limits.</p></a>
+<a class="card card-link" href="/docs/configuration/"><h3>Configuration</h3><p>Set package coordinates and the Expo Android Kotlin version.</p></a>
+<a class="card card-link" href="/docs/troubleshooting/"><h3>Troubleshooting</h3><p>Fix common installation and build problems.</p></a>
 </div>
 
 ## Repositories

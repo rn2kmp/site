@@ -1,0 +1,16 @@
+---
+title: RN2KMP Changelog
+nav: Changelog
+description: Published plugin versions and their changes, with links to the compiler, Gradle plugin and Maven Central.
+order: 1
+---
+
+## 0.1.1
+
+- Android: defer mounting the Compose view until the host is attached, then perform the initial layout with the bounds supplied by Fabric. This fixes `Cannot locate windowRecomposer` when Fabric measures the host during navigation. [Compiler fix](https://github.com/rn2kmp/compiler/pull/2) · [Gradle plugin update](https://github.com/rn2kmp/gradle-plugin/pull/1)
+
+## 0.1.0
+
+- Initial release of the RN2KMP Gradle plugin and compiler. Generate a local React Native package with TypeScript bindings, TurboModules and Fabric components from annotated Kotlin declarations. [Plugin and compiler overview](/docs/how-it-works/)
+
+[Published Gradle plugin versions on Maven Central](https://central.sonatype.com/artifact/dev.rn2kmp/dev.rn2kmp.gradle.plugin)

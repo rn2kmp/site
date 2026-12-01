@@ -16,7 +16,11 @@ private val sectionTitles = mapOf(
     "docs" to "Docs",
     "examples" to "Examples",
     "skills" to "Skills",
-    "articles" to "Articles",
+    "ecosystem" to "Ecosystem",
+    "benchmarks" to "Benchmarks",
+    "case-studies" to "Case studies",
+    "blog" to "Blog",
+    "changelog" to "Changelog",
 )
 
 // The Markdown and its syntax highlighting stay pre-rendered. Only the version is substituted per request.
@@ -94,9 +98,9 @@ private fun Page.toView(all: List<Page>): PageView {
         toc = toc,
         sectionTitle = sectionTitles.getValue(section),
         sectionPath = "/$section/",
-        siblings = if (sequence.size > 1 && section != "articles") sequence.map { it.toLink(it.path == path) } else emptyList(),
-        previous = if (section != "articles") sequence.getOrNull(position - 1)?.takeIf { position > 0 }?.toLink() else null,
-        next = if (section != "articles") sequence.getOrNull(position + 1)?.takeIf { position >= 0 }?.toLink() else null,
+        siblings = if (sequence.size > 1) sequence.map { it.toLink(it.path == path) } else emptyList(),
+        previous = sequence.getOrNull(position - 1)?.toLink(),
+        next = sequence.getOrNull(position + 1)?.takeIf { position >= 0 }?.toLink(),
         date = date,
         articles = articles,
     )

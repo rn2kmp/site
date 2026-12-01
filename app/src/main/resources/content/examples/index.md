@@ -10,7 +10,7 @@ description: Run a minimal RN2KMP setup or a Pokédex that switches between Reac
 </div>
 
 Both demos need an Expo development build and the native tools for your platform. Use a JDK and the Android SDK for
-Android, or macOS with Xcode and CocoaPods for iOS. See the [quickstart requirements](/docs/quickstart/#requirements).
+Android, or macOS with Xcode and CocoaPods for iOS. See the [requirements](/docs/getting-started/#requirements).
 
 ## Installation demo
 
@@ -86,4 +86,4 @@ the React Native shell. Its README has the separate setup steps.
 
 ## Bring it to your app
 
-[Add RN2KMP to your app](/docs/quickstart/) or [choose the first screen to migrate](/migration/#choose-the-first-screen).
+[Add RN2KMP to your app](/docs/getting-started/) or [choose the first screen to migrate](/migration/planning/#choose-the-first-screen).

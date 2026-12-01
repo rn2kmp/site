@@ -1,7 +1,7 @@
 ---
 title: From an annotation to a React Native component
 description: How rn2kmp turns a Kotlin composable into a React component, and why React Native keeps control of the app.
-order: 4
+order: 8
 ---
 
 A migration is easier when you can see the whole mechanism. This article follows one annotation from your Kotlin code
@@ -63,4 +63,4 @@ router, the back stack and the deep links stay in one place, and each migrated s
 ## Try it
 
 Run the [installation demo](/examples/#installation-demo) to see the generated package in use, or follow the
-[quickstart](/docs/quickstart/) to generate one for your own app.
+[installation guide](/docs/installation/) to generate one for your own app.

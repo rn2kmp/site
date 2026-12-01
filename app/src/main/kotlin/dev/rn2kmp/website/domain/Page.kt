@@ -4,7 +4,7 @@ package dev.rn2kmp.website.domain
  * A page written in Markdown, already rendered.
  */
 data class Page(
-    /** Public path, always with a trailing slash: `/docs/quickstart/`. */
+    /** Public path, always with a trailing slash: `/docs/getting-started/`. */
     val path: String,
     /** First path segment: `docs`. */
     val section: String,

@@ -1,8 +1,8 @@
 ---
 title: Migrate from Axios to Ktor Client in Kotlin Multiplatform
-nav: Axios to Ktor Client
+nav: Networking
 description: Move an Axios request to Ktor Client in Kotlin Multiplatform and check JSON, authentication, and error handling before switching.
-order: 4
+order: 3
 ---
 
 Ktor Client can run shared HTTP requests in a Kotlin Multiplatform module. A small first step is to move one read
@@ -62,4 +62,4 @@ Once the shared request behaves as expected, call it from the Kotlin screen or e
 to the existing React Native screen. See the [RN2KMP annotations and types](/docs/annotations/) for what can cross the
 bridge.
 
-[See all library alternatives](/migration/libraries/)
+[See all library alternatives](/ecosystem/)

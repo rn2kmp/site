@@ -2,7 +2,7 @@
 title: Navigation and Fabric in a React Native to KMP Migration
 nav: Navigation and Fabric
 description: Who controls what when React Native and Compose live in the same app, and how a Compose screen hands control back.
-order: 2
+order: 6
 ---
 
 During a migration, the question is not "which framework is better at navigation". It is **who owns the back
@@ -130,7 +130,7 @@ Because the router owns the routes, both keep working as they do for any other s
 - **Keep Kotlin defaults for `Modifier` and slots.** React Native does not set them, so the compiler requires a
   default.
 - **Use the same route for both versions of a screen.** It makes the
-  [rollback](/migration/#plan-the-way-back) a flag, and keeps deep links stable.
+  [rollback](/migration/screens/#plan-the-way-back) a flag, and keeps deep links stable.
 
 ## When Compose should own navigation
 

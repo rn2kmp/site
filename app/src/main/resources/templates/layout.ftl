@@ -63,7 +63,7 @@
         </div>
         <div class="footer-col">
             <h2>Explore</h2>
-            <#list site.nav as item>
+            <#list site.footerNav as item>
             <a href="${item.path}">${item.label}</a>
             </#list>
         </div>

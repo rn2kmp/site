@@ -22,6 +22,7 @@ data class LayoutView(
 
 data class SiteView(
     val nav: List<NavItem>,
+    val footerNav: List<NavItem>,
     val repositories: List<Repository>,
 )
 

@@ -228,7 +228,17 @@ code {
 .section-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 1rem; }
 .section-head p { color: var(--fg-muted); font-size: 1.1rem; }
 
-.proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.proof { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; }
+.proof-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+}
 .proof-side { display: flex; flex-direction: column; }
 .proof-side .more { margin-top: auto; padding-top: 1rem; }
 .checks { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.75rem; color: var(--fg-muted); }

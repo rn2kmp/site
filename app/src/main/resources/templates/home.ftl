@@ -65,16 +65,29 @@
                 screens can move to Compose while React Native keeps navigation.
             </p>
         </div>
-        <div class="cards cards-2">
-            <div class="proof-side card">
-                <h3>Installation demo</h3>
-                <p>Call <code>sayHello</code> from TypeScript and render a Compose component through the generated npm package.</p>
-                <a class="more" href="/examples/#installation-demo">Run the installation demo →</a>
-            </div>
-            <div class="proof-side card">
-                <h3>Pokédex migration demo</h3>
-                <p>Switch the list and detail screens between React Native and Compose, and see how Expo Router keeps the same routes.</p>
-                <a class="more" href="/examples/#migration-demo">Run the Pokédex →</a>
+        <div class="proof">
+            <iframe
+                class="proof-video"
+                src="https://www.youtube-nocookie.com/embed/di79_nWIldA"
+                title="Migrating One React Native Screen to Compose Multiplatform | RN2KMP Demo"
+                width="640"
+                height="360"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; web-share"
+                allowfullscreen
+            ></iframe>
+            <div class="cards">
+                <div class="proof-side card">
+                    <h3>Pokédex migration demo</h3>
+                    <p>Switch the list and detail screens between React Native and Compose, and see how Expo Router keeps the same routes.</p>
+                    <a class="more" href="/examples/#migration-demo">Run the Pokédex →</a>
+                </div>
+                <div class="proof-side card">
+                    <h3>Installation demo</h3>
+                    <p>Call <code>sayHello</code> from TypeScript and render a Compose component through the generated npm package.</p>
+                    <a class="more" href="/examples/#installation-demo">Run the installation demo →</a>
+                </div>
             </div>
         </div>
     </div>

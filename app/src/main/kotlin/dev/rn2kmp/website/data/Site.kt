@@ -39,6 +39,14 @@ object Site {
      */
     val articles = listOf(
         Article(
+            title = "Why might new mobile frameworks solve only half of React Native’s problems?",
+            description = "What NitroUI and Exact address, what teams still have to maintain, and how to " +
+                "ship a first Compose screen in an existing React Native app.",
+            date = "2026-12-02",
+            author = "Nathan Fallet",
+            url = "https://nathanfallet.medium.com/why-might-new-mobile-frameworks-solve-only-half-of-react-natives-problems-d292378cd8c8",
+        ),
+        Article(
             title = "Who owns navigation during a React Native to Kotlin Multiplatform migration?",
             description = "The Pokédex shows how to switch a detail screen from React Native to Compose and back " +
                 "while Expo Router keeps the same route and back stack.",

@@ -62,6 +62,14 @@ object Site {
             author = "Nathan Fallet",
             url = "https://nathanfallet.medium.com/what-a-backend-proxy-taught-us-about-migrating-from-react-native-to-kotlin-multiplatform-c21daf129b9f",
         ),
+        Article(
+            title = "Why We Don’t Need Libraries in Kotlin Multiplatform",
+            description = "A battery-level example shows how expect/actual lets Kotlin Multiplatform call Android and iOS APIs " +
+                "without adding a third-party library for a simple system call.",
+            date = "2025-11-06",
+            author = "Nathan Fallet",
+            url = "https://medium.com/@nathan.fallet/why-we-dont-need-libraries-in-kotlin-multiplatform-298053c79a77",
+        ),
     )
 
     /**

@@ -16,6 +16,23 @@ order: 7
 | A Kotlin version mismatch on Android | Set `kotlinVersion` in `expo-build-properties` to a version compatible with your Kotlin Multiplatform app. |
 | The TypeScript API is out of date | The exported Kotlin API changed. Run the generation task again. |
 
+## Expo finds the bridge pod but not the Kotlin pod
+
+Check the generated bridge podspec for its Kotlin pod dependency. Verify that the matching local podspec exists and
+check whether the generated Podfile and CocoaPods resolve it from the intended path. In the Bluesky fork, Expo found
+the bridge through pnpm's local `link:` dependency, but CocoaPods needed an explicit local path for the Kotlin pod.
+
+For this layout, the fork adds the following entry to the existing `ios.extraPods` array of `expo-build-properties`:
+
+```js
+{name: 'shared', path: '../kmp/shared'}
+```
+
+Use the pod name declared by your Kotlin podspec and the path from the generated Podfile. Generate the bindings and
+the placeholder Kotlin framework before installing pods, then apply the Expo configuration through the app’s
+existing iOS Prebuild workflow and rebuild. Verify the pod resolves locally and that the Compose route opens on iOS.
+[Bluesky fork build notes](https://github.com/rn2kmp/demo-bluesky/blob/3d4c482445a9532b04c1227941a05920a256e7c5/docs/build.md#native-compose-screens) · [Expo BuildProperties](https://docs.expo.dev/versions/latest/sdk/build-properties/)
+
 If the build still fails, open an issue on the [gradle-plugin](https://github.com/rn2kmp/gradle-plugin/issues)
 repository with the failing command and its output.
 

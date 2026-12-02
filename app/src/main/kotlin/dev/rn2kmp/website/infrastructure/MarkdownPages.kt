@@ -45,6 +45,7 @@ object MarkdownPages {
         "ecosystem/storage.md",
         "ecosystem/animations.md",
         "ecosystem/localization.md",
+        "ecosystem/ui.md",
         "examples/index.md",
         "skills/index.md",
         "benchmarks/index.md",

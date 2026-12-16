@@ -32,6 +32,7 @@ object MarkdownPages {
         "docs/troubleshooting.md",
         "docs/how-it-works.md",
         "migration/index.md",
+        "migration/compare.md",
         "migration/planning.md",
         "migration/business-logic.md",
         "migration/components.md",

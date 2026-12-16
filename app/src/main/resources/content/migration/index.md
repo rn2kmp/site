@@ -9,6 +9,8 @@ Start with one slice that you can ship on its own. During coexistence, React Nat
 
 ## Choose what to move first
 
+[Compare the migration approaches](/migration/compare/) to decide how to move Kotlin logic, state or UI into your existing app.
+
 - [Planning](/migration/planning/) helps you pick the first slice, inventory dependencies and write the behavior checklist.
 - [Business logic](/migration/business-logic/) moves a function or data call while the existing React Native UI stays in place.
 - [State management](/migration/state-management/) moves screen-owned state to a Kotlin ViewModel while keeping the React Native UI.

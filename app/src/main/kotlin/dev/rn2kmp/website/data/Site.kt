@@ -39,6 +39,14 @@ object Site {
      */
     val articles = listOf(
         Article(
+            title = "Our React Native app ran out of Sentry quota. Then we looked at the crashes.",
+            description = "What a Sentry quota warning and an investigation into mobile crashes taught us " +
+                "about the cost of maintaining native dependencies in a React Native app.",
+            date = "2026-12-16",
+            author = "Nathan Fallet",
+            url = "https://nathanfallet.medium.com/our-react-native-app-ran-out-of-sentry-quota-then-we-looked-at-the-crashes-c478f1807730",
+        ),
+        Article(
             title = "Why might new mobile frameworks solve only half of React Native’s problems?",
             description = "What NitroUI and Exact address, what teams still have to maintain, and how to " +
                 "ship a first Compose screen in an existing React Native app.",

@@ -1,11 +1,21 @@
 ---
 title: Adaptive UI for Compose Multiplatform with Calf
 nav: Adaptive UI
-description: Find Compose Multiplatform alternatives for React Native switches, buttons, sheets and navigation bars with Calf on Android and iOS.
+description: Use Calf for native iOS sheets, pickers and Liquid Glass navigation alongside Material controls on Android in Compose Multiplatform.
 order: 7
 ---
 
 When you move a React Native screen to Compose Multiplatform, you can keep your app’s own design and use platform-adaptive controls where they fit. **Calf** (Compose Adaptive Look & Feel) provides shared Compose APIs for controls such as switches, alerts, date pickers and tab bars. On iOS, some controls embed UIKit and others reproduce Cupertino or Liquid Glass styling in Compose. On Android, the controls generally use Material components. [Calf UI documentation](https://mohamedrejeb.github.io/Calf/ui/)
+
+## What Calf 1.0 adds
+
+A Compose screen can use iOS system sheets, menus and pickers alongside its own layout, while the same shared code uses Material controls on Android. [Calf 1.0](https://github.com/MohamedRejeb/Calf/releases/tag/v1.0.0) brings that approach to the navigation around the screen. [Mohamed Rejeb’s announcement](https://www.linkedin.com/posts/mohamedrejeb_calf-10-is-out-write-your-ui-once-in-activity-7538866957169618944-GrJN) shows it in action.
+
+- **System navigation on iOS.** The [`calf-navigation` module](https://mohamedrejeb.github.io/Calf/navigation/) reads shared Navigation 3 state and presents screens with UIKit. `AdaptiveNavDisplay` uses `UINavigationController` for push, pop, swipe-back and large titles. `AdaptiveTabDisplay` uses `UITabBarController`, with a separate stack for each tab. The list-detail layout uses `UISplitViewController` and supports the iPad sidebar. UIKit supplies the Liquid Glass appearance on supported iOS versions. The Calf navigation API requires an experimental opt-in in 1.0.
+- **Native bars with an existing Compose navigator.** In an iOS app where Compose owns navigation, [`AdaptiveBarHostUIViewController`](https://github.com/MohamedRejeb/Calf/releases/tag/v1.0.0#calf-ui) can host `AdaptiveScaffold`'s top bar, toolbar and tab bar in UIKit so they stay in place during transitions. Calf 1.0 also adds more tab bar styling options and maps adaptive sheet states to iOS system detents.
+- **Layouts that follow the fold.** The [`calf-foldable` module](https://mohamedrejeb.github.io/Calf/foldable/) provides the fold position and posture to shared layouts on Android foldables and iPhone Duo. A list-detail screen can use that data to place its two panes around the hinge.
+
+For an RN2KMP screen, start with a control the screen already owns, such as a sheet, menu or date picker. The [React Native router still owns the outer stack](/migration/navigation/). Evaluate Calf’s app-wide navigation when the Kotlin app takes over routing. The native bar host requires an iOS controller change, so the switch example below uses RN2KMP’s existing host.
 
 ## Find an equivalent control
 

@@ -5,6 +5,11 @@ description: Published plugin versions and their changes, with links to the comp
 order: 1
 ---
 
+## 0.2.0
+
+- Export read-only `StateFlow` properties and functions with `@ReactNativeFlow`. The generated React hooks observe state from an exported Kotlin instance or a top-level declaration on Android and iOS. [Compiler release](https://github.com/rn2kmp/compiler/releases/tag/0.2.0) · [Gradle plugin release](https://github.com/rn2kmp/gradle-plugin/releases/tag/0.2.0)
+- The Pokédex can move list or detail state to Kotlin while keeping the React Native UI and navigation. [Try the demo](/examples/#migration-demo) · [Follow the ViewModel guide](/migration/state-management/)
+
 ## 0.1.1
 
 - Android: defer mounting the Compose view until the host is attached, then perform the initial layout with the bounds supplied by Fabric. This fixes `Cannot locate windowRecomposer` when Fabric measures the host during navigation. [Compiler fix](https://github.com/rn2kmp/compiler/pull/2) · [Gradle plugin update](https://github.com/rn2kmp/gradle-plugin/pull/1)

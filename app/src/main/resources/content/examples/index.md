@@ -1,12 +1,12 @@
 ---
 title: RN2KMP demos
 nav: Demos
-description: Run a minimal RN2KMP setup or a Pokédex that switches between React Native and Compose screens while keeping Expo Router in charge.
+description: Run a minimal RN2KMP setup or try a Pokédex with React Native or Compose UI, Kotlin StateFlow, and Expo Router navigation.
 ---
 
 <div class="cards cards-2">
 <a class="card card-link" href="#installation-demo"><h3>Installation demo</h3><p>Call a Kotlin function and render a Compose component from a small Expo app.</p></a>
-<a class="card card-link" href="#migration-demo"><h3>Pokédex</h3><p>Switch the list and detail screens between React Native and Compose, and try Axios or Ktor.</p></a>
+<a class="card card-link" href="#migration-demo"><h3>Pokédex</h3><p>Switch the UI, state owner and HTTP client for the list and detail screens.</p></a>
 </div>
 
 Both demos need an Expo development build and the native tools for your platform. Use a JDK and the Android SDK for
@@ -53,14 +53,20 @@ npm run ios       # or: npm run android
 ## Migration demo
 
 The **Pokédex** uses Expo Router for its list, detail and settings routes. Open **Settings** from the list header to
-choose the UI and HTTP client independently for the **List screen** and **Detail screen**. The app remembers your
-choices.
+choose the UI, state owner and HTTP client separately for the **List screen** and **Detail screen**. The app
+remembers your choices.
 
-| Screen UI | HTTP client | Where the request runs |
-| --- | --- | --- |
-| React Native | Axios | In JavaScript through `pokenode-ts`. |
-| React Native | Ktor | In Kotlin through an RN2KMP-exported function. |
-| Compose Multiplatform | Ktor only | In Kotlin, from the Compose screen's data layer. The app disables Axios for that screen. |
+| Screen UI | State owner | HTTP client | How it works |
+| --- | --- | --- | --- |
+| React Native | React | Axios | JavaScript calls `pokenode-ts`. |
+| React Native | React | Ktor | JavaScript calls an RN2KMP-exported Kotlin function. |
+| React Native | Kotlin | Ktor | React observes a Kotlin ViewModel through a generated StateFlow hook. |
+| Compose Multiplatform | Kotlin | Ktor | Compose observes the Kotlin ViewModel directly. |
+
+Selecting Compose requires Kotlin state. Selecting Kotlin state requires Ktor. For a state-only migration,
+choose **React Native** and **Kotlin (StateFlow)** for the detail, then open a Pokémon. The same React Native
+screen renders state from Kotlin. The [state management guide](/migration/state-management/) walks through the
+presenter, generated hook and handle lifetime.
 
 Try keeping the list in React Native and switching the detail to **KMP (Compose)**. Open a Pokémon, go back, then
 switch the list to Compose too. A tap on the Compose list emits `onPokemonClick(id)`, and Expo Router still opens

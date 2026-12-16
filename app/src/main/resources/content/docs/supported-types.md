@@ -24,11 +24,25 @@ order: 5
 
 Kotlin objects referenced from JavaScript stay alive in a handle registry until the JavaScript side releases them.
 
+## StateFlow payloads and parameters
+
+A `StateFlow<T>` export generates a hook returning `T | undefined` using the mapped TypeScript type of `T`.
+For example, a `StateFlow<String?>` hook returns `string | null | undefined`. Kotlin `null` is a delivered value.
+`undefined` means the current subscription is waiting for its initial value.
+
+Use values the bridge can copy, such as primitives, enums, supported data classes and collections of supported
+values. Exported object handles can own a flow, while the flow’s payload is passed by value. Functions can take
+supported primitive arguments, including multiple arguments. The compiler rejects boxed `Char` payloads and
+nullable `Char` arguments on this bridge. The 0.2.0 API covers read-only `StateFlow` observation. Other flow
+types, including plain `Flow` and `SharedFlow`, are outside that API.
+
+See [StateFlow exports](/docs/annotations/#stateflow) and the [ViewModel lifecycle example](/migration/state-management/).
+
 ## Limitations
 
 - Generic declarations, recursive value types and function types outside parameters are rejected.
 - Kotlin default parameter values must be passed from JavaScript, except for `Modifier` and the slots of components.
-- Callbacks registered from JavaScript are never released.
+- Callback parameters on ordinary function exports stay registered. Generated StateFlow hooks have their own subscription cleanup.
 - iOS rejects `Char` in nullable, collection or lambda positions, value classes, extension properties and unsigned
   varargs, which Kotlin/Native exports as opaque types.
 - Two exported classes with the same name in different packages get the same Objective-C name.

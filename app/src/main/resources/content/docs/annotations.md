@@ -35,12 +35,29 @@ fun GreetingView(greeting: String, onTap: () -> Unit, modifier: Modifier = Modif
 | --- | --- |
 | `@ReactNativeFunction` | A public function, or an eligible constructor. |
 | `@ReactNativeProperty` | A public property. Also renames the fields of an exported value type. |
+| `@ReactNativeFlow` | A read-only `StateFlow` exposed as a React hook. Available since 0.2.0. |
 | `@ReactNativeClass` | A class or interface **by reference**, or an object as a singleton. |
 | `@ReactNativeType` | A class **by value**, or an enum by its entries. |
 | `@ReactNativeComponent` | A public `@Composable` function returning `Unit`, as a React component. |
 
 Every annotation takes an optional `name` to rename the export. Public names must match `[A-Za-z_$][A-Za-z0-9_$]*`.
 Top-level exports share a namespace, so rename Kotlin overloads individually to export them together.
+
+## StateFlow
+
+In `commonMain`, annotate a public read-only property or a public non-suspending function returning `StateFlow<T>`.
+Functions can take zero or more supported primitive parameters. For an instance export, put the member on a class
+exported with `@ReactNativeClass`. The generated hook takes that Kotlin instance as its first argument.
+
+| Kotlin declaration annotated with `@ReactNativeFlow` | Generated hook |
+| --- | --- |
+| `val count: StateFlow<Int>` | `useCount()` |
+| `fun pokemonState(id: Int): StateFlow<PokemonUiState>` | `usePokemonState(id)` |
+| `PokemonScreen.state: StateFlow<PokemonUiState>` | `usePokemonScreenState(screen)` |
+
+An explicit name, such as `@ReactNativeFlow(name = "pokemonDetailState")`, generates `usePokemonDetailState`.
+The hook returns `undefined` until it receives the first value and restarts observation when its inputs change.
+[Kotlin-to-TypeScript mappings](/docs/supported-types/#stateflow-payloads-and-parameters) · [Pokédex ViewModel and handle lifetime](/migration/state-management/#acquire-and-release-the-handle)
 
 ## Components
 

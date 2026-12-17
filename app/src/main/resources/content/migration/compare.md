@@ -15,6 +15,7 @@ We maintain RN2KMP. This comparison covers Android and iOS apps on the New Archi
 | --- | --- | --- | --- |
 | [RN2KMP](#rn2kmp) | Kotlin logic, screen state and Compose UI, with routes still in React Native. The Gradle plugin generates a package that React Native can autolink. | The Kotlin port, the native build and both implementations during rollout. | Ship the migration in stages on the New Architecture. |
 | [Reakt Native Toolkit](#reakt-native-toolkit) | Kotlin modules and Flow hooks, with experimental Compose hosting. | Manual module registration on both platforms, plus compatibility with newer React Native versions. | Relevant to teams with an existing toolkit integration. For a new migration, choose an approach with documented New Architecture support on both platforms. |
+| [API contract generation](#api-contract-generation) | Share Kotlin backend model shapes through Zod schemas, or generate a TypeScript client from OpenAPI. | The API contract, code generation, and any runtime checks you enable. Network calls stay in TypeScript. | Align models or generate an SDK while keeping the existing React Native network layer. |
 | [Kotlin/JS](#kotlin-js) | JS-compatible Kotlin logic, with the current React Native UI and routes. | A Kotlin/JS target and a separate integration if you later move the UI. | Share models, validation or services while keeping the UI in React Native. |
 | [Custom TurboModules and Fabric](#custom-turbomodules-and-fabric) | Native Kotlin logic or Compose views through bindings you define. | TypeScript contracts, Android and iOS glue, compatibility and lifecycle tests. | You need control of the bridge and can maintain it across both platforms. |
 | [Full rewrite](#full-rewrite) | The entire app, including its UI, app entry points and navigation. | A second app until cutover, plus upgrade and data continuity tests. | The app has a well-understood scope and the team can fund a separate build until it is ready to replace the current one. |
@@ -34,6 +35,14 @@ You get generated TurboModules and Fabric bindings for Android and iOS. Your tea
 The latest [published version, `v0.22.0`](https://github.com/voize-gmbh/reakt-native-toolkit/releases/tag/v0.22.0), dates to November 2025 and has no documented New Architecture support covering both Android and iOS. In October 2025, [voize said it did not plan to update the toolkit for newer React Native versions](https://github.com/voize-gmbh/reakt-native-toolkit/issues/107#issuecomment-3412768940). For a new migration on the current React Native or Expo stack, RN2KMP provides a published New Architecture integration.
 
 The [toolkit documentation](https://github.com/voize-gmbh/reakt-native-toolkit#readme) explains its generated native modules and Flow hooks, and labels Compose view hosting experimental. Its setup asks you to configure KSP and register generated modules in both hosts. On Android you [add the generated module to a React package](https://github.com/voize-gmbh/reakt-native-toolkit#register-generated-android-module) and register the package with the host. On iOS you [add the module to the React Native delegate](https://github.com/voize-gmbh/reakt-native-toolkit#register-generated-ios-module). If your app already uses it, check what that integration needs through your next React Native upgrade.
+
+## API contract generation
+
+[Zodable](https://github.com/zodable/zodable) generates Zod schemas and inferred TypeScript types from Kotlin data classes annotated with `@Zodable`. A React Native app can use those schemas to validate API data at runtime while keeping its TypeScript network layer.
+
+If your API already publishes an OpenAPI specification, [OpenAPI Generator can generate a TypeScript client backed by Axios](https://openapi-generator.tech/docs/generators/typescript-axios/). TypeScript types check your code at compile time. Validation of the actual response depends on the generator and its configuration. For example, [Hey API's Zod plugin](https://heyapi.dev/docs/openapi/typescript/plugins/zod) can generate schemas from the same spec for runtime validation.
+
+Contract generation can be a first step when the longer-term goal is to move API calls to Kotlin. With RN2KMP, you can have Ktor make the request and Kotlin handle deserialization and typed models, then expose the result to the existing React Native screen. The [Pokédex demo](/examples/#migration-demo) shows the Kotlin network layer running under a React Native screen.
 
 ## Kotlin/JS
 

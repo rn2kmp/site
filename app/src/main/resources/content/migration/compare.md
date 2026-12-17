@@ -38,7 +38,7 @@ The [toolkit documentation](https://github.com/voize-gmbh/reakt-native-toolkit#r
 
 ## API contract generation
 
-[Zodable](https://github.com/zodable/zodable) generates Zod schemas and inferred TypeScript types from Kotlin data classes annotated with `@Zodable`. A React Native app can use those schemas to validate API data at runtime while keeping its TypeScript network layer.
+[Zodable](https://github.com/rn2kmp/zodable) generates Zod schemas and inferred TypeScript types from Kotlin data classes annotated with `@Zodable`. A React Native app can use those schemas to validate API data at runtime while keeping its TypeScript network layer.
 
 If your API already publishes an OpenAPI specification, [OpenAPI Generator can generate a TypeScript client backed by Axios](https://openapi-generator.tech/docs/generators/typescript-axios/). TypeScript types check your code at compile time. Validation of the actual response depends on the generator and its configuration. For example, [Hey API's Zod plugin](https://heyapi.dev/docs/openapi/typescript/plugins/zod) can generate schemas from the same spec for runtime validation.
 

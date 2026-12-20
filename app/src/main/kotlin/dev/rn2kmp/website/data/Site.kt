@@ -39,6 +39,14 @@ object Site {
      */
     val articles = listOf(
         Article(
+            title = "Why AI didn’t kill multiplatform frameworks",
+            description = "How AI changes the cost of building native apps and why shared Kotlin logic " +
+                "still helps keep behavior consistent across platforms.",
+            date = "2026-12-20",
+            author = "Nathan Fallet",
+            url = "https://nathanfallet.medium.com/why-ai-didnt-kill-multiplatform-frameworks-c6ba7e557fa9",
+        ),
+        Article(
             title = "Our React Native app ran out of Sentry quota. Then we looked at the crashes.",
             description = "What a Sentry quota warning and an investigation into mobile crashes taught us " +
                 "about the cost of maintaining native dependencies in a React Native app.",

@@ -39,6 +39,14 @@ object Site {
      */
     val articles = listOf(
         Article(
+            title = "What a 14× faster home screen teaches us about migrating from React Native to KMP",
+            description = "What a warehouse app rewrite revealed about startup performance, and how to " +
+                "measure and migrate one slow screen with RN2KMP.",
+            date = "2026-12-27",
+            author = "Nathan Fallet",
+            url = "https://nathanfallet.medium.com/what-a-14-faster-home-screen-teaches-us-about-migrating-from-react-native-to-kmp-783858a6194d",
+        ),
+        Article(
             title = "Why AI didn’t kill multiplatform frameworks",
             description = "How AI changes the cost of building native apps and why shared Kotlin logic " +
                 "still helps keep behavior consistent across platforms.",

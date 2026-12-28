@@ -24,8 +24,12 @@ If the Android or iOS build logs `Exporting server` and then
 Expo SDK 58 can evaluate a route in Node while preparing the native build. A route that imports a
 native module can fail there because the native TurboModule registry is unavailable.
 
-If your app does not use API routes or server rendering, set `expo.web.output` to `"single"`
-in `app.json` or the equivalent app config, then rebuild the native app.
+Regenerate your bindings with the updated RN2KMP compiler so Expo's server export can
+inspect a native-only package without loading its native module. Keep the output mode
+your app needs.
+
+On earlier versions, if your app uses neither API routes nor server rendering, set
+`expo.web.output` to `"single"` in `app.json` or the equivalent app config, then rebuild.
 
 ```json
 {
@@ -41,11 +45,13 @@ If your web app needs server rendering or API routes, keep `"server"` for its we
 Expo's `export:embed` accepts `--skip-server` for the native bundle step. Apply it only
 to the native export in your build configuration.
 
-If the **web server** itself responds with HTTP 500 and `window is not defined`, move the
-RN2KMP browser import into client-side code. For example, load it with
-`import("react-native-shared")` inside a React `useEffect`, and render a placeholder until
-it loads. Skiko needs browser APIs when its module is evaluated. Keep the placeholder in
-the server HTML and mount Compose in the browser.
+If the **web server** itself responds with HTTP 500 and `window is not defined`, regenerate
+the package with the updated RN2KMP compiler so Skiko's browser setup is skipped on
+the server. The server can evaluate Kotlin/JS functions that do not need browser APIs.
+The Compose host mounts in the browser after the page loads.
+
+On earlier versions, loading RN2KMP with a dynamic import inside a React `useEffect`
+also avoids the error. This fallback displays a placeholder in the server HTML.
 
 ## Expo finds the bridge pod but not the Kotlin pod
 

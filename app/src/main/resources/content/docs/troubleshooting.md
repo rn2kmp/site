@@ -16,6 +16,31 @@ order: 7
 | A Kotlin version mismatch on Android | Set `kotlinVersion` in `expo-build-properties` to a version compatible with your Kotlin Multiplatform app. |
 | The TypeScript API is out of date | The exported Kotlin API changed. Run the generation task again. |
 
+## Expo native build fails while exporting server routes
+
+If the Android or iOS build logs `Exporting server` and then
+`Cannot read properties of undefined (reading 'getEnforcing')`, check the Expo Router
+[web output mode](https://docs.expo.dev/versions/latest/config/app/#output). With `web.output: "server"`,
+Expo SDK 58 can evaluate a route in Node while preparing the native build. A route that imports a
+native module can fail there because the native TurboModule registry is unavailable.
+
+If your app does not use API routes or server rendering, set `expo.web.output` to `"single"`
+in `app.json` or the equivalent app config, then rebuild the native app.
+
+```json
+{
+  "expo": {
+    "web": {
+      "output": "single"
+    }
+  }
+}
+```
+
+If your web app needs server rendering or API routes, keep `"server"` for its web build.
+Expo's `export:embed` accepts `--skip-server` for the native bundle step. Apply it only
+to the native export in your build configuration.
+
 ## Expo finds the bridge pod but not the Kotlin pod
 
 Check the generated bridge podspec for its Kotlin pod dependency. Verify that the matching local podspec exists and

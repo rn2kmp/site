@@ -40,11 +40,18 @@ class ItemsApi(private val client: HttpClient) {
 }
 ```
 
-Configure the client's base URL, install JSON content negotiation with a serializer, and select an engine for each
-target. The Kotlin snippet assumes the base URL is the same API scope as in Axios and that its path ends in a slash.
+Configure the client's base URL, install JSON content negotiation with a serializer, and add an HTTP engine dependency.
+The Kotlin snippet assumes the base URL is the same API scope as in Axios and that its path ends in a slash.
 See [Ktor Client setup](https://ktor.io/docs/client-create-new-application.html),
 [default requests](https://ktor.io/docs/client-default-request.html) and
 [JSON serialization](https://ktor.io/docs/client-serialization.html).
+
+With Ktor 3.6.0 or later, add [`io.ktor:ktor-client-engine-defaults`](https://ktor.io/docs/client-engines.html#use-default-engines-in-multiplatform-projects)
+to `commonMain.dependencies`, using the same version as your other Ktor dependencies. It provides an engine for each
+target, so your shared code can create the client with `HttpClient()` or `HttpClient { ... }` without declaring an
+engine dependency in each platform source set. The [Pokédex demo](https://github.com/rn2kmp/demo-pokedex)
+uses this setup for Android and iOS. If you need engine-specific settings, you can still select and configure an
+engine explicitly in the corresponding platform source set.
 
 ## Preserve the behaviour your app depends on
 

@@ -41,6 +41,12 @@ If your web app needs server rendering or API routes, keep `"server"` for its we
 Expo's `export:embed` accepts `--skip-server` for the native bundle step. Apply it only
 to the native export in your build configuration.
 
+If the **web server** itself responds with HTTP 500 and `window is not defined`, move the
+RN2KMP browser import into client-side code. For example, load it with
+`import("react-native-shared")` inside a React `useEffect`, and render a placeholder until
+it loads. Skiko needs browser APIs when its module is evaluated. Keep the placeholder in
+the server HTML and mount Compose in the browser.
+
 ## Expo finds the bridge pod but not the Kotlin pod
 
 Check the generated bridge podspec for its Kotlin pod dependency. Verify that the matching local podspec exists and

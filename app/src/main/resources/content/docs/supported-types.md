@@ -2,7 +2,7 @@
 title: Supported types
 nav: Supported types
 description: Kotlin-to-TypeScript mappings, object lifetimes and current compiler limitations.
-order: 5
+order: 6
 ---
 
 ## How Kotlin maps to JavaScript

@@ -5,6 +5,8 @@ description: Apply the RN2KMP Gradle plugin, generate the bindings and install t
 order: 3
 ---
 
+For browser support, follow the [web guide](/docs/web/) after applying the plugin.
+
 Check the [project requirements](/docs/getting-started/#requirements) first. These commands use the `shared` module and `react-native-kmp` package names from the [sample configuration](/docs/configuration/).
 
 ## Apply the Gradle plugin

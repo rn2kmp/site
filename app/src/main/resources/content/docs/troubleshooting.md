@@ -2,7 +2,7 @@
 title: Troubleshooting
 nav: Troubleshooting
 description: Diagnose plugin resolution, missing bindings, Expo builds and native setup on Android and iOS.
-order: 7
+order: 8
 ---
 
 | Symptom | What to check |
@@ -24,7 +24,7 @@ If the Android or iOS build logs `Exporting server` and then
 Expo SDK 58 can evaluate a route in Node while preparing the native build. A route that imports a
 native module can fail there because the native TurboModule registry is unavailable.
 
-Regenerate your bindings with the updated RN2KMP compiler so Expo's server export can
+Regenerate your bindings with RN2KMP 0.3.0 or later so Expo's server export can
 inspect a native-only package without loading its native module. Keep the output mode
 your app needs.
 
@@ -46,7 +46,7 @@ Expo's `export:embed` accepts `--skip-server` for the native bundle step. Apply 
 to the native export in your build configuration.
 
 If the **web server** itself responds with HTTP 500 and `window is not defined`, regenerate
-the package with the updated RN2KMP compiler so Skiko's browser setup is skipped on
+the package with RN2KMP 0.3.0 or later so Skiko's browser setup is skipped on
 the server. The server can evaluate Kotlin/JS functions that do not need browser APIs.
 The Compose host mounts in the browser after the page loads.
 

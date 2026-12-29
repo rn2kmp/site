@@ -9,7 +9,7 @@ description: Run a minimal RN2KMP setup or try a Pokédex with React Native or C
 <a class="card card-link" href="#migration-demo"><h3>Pokédex</h3><p>Switch the UI, state owner and HTTP client for the list and detail screens.</p></a>
 </div>
 
-Both demos need an Expo development build and the native tools for your platform. Use a JDK and the Android SDK for
+For mobile, both Expo demos need a development build and the native tools for your platform. Use a JDK and the Android SDK for
 Android, or macOS with Xcode and CocoaPods for iOS. See the [requirements](/docs/getting-started/#requirements).
 
 ## Installation demo
@@ -46,7 +46,10 @@ cd demo/kotlin-multiplatform-app
 cd ../react-native-app
 npm install
 npm run ios       # or: npm run android
+npx expo start --web # to run it in a browser
 ```
+
+The installation demo uses the same package on mobile and web. See the [web guide](/docs/web/) for the Kotlin/JS setup.
 
 [Installation demo repository](https://github.com/rn2kmp/demo) · [Plugin version used by the demo](https://github.com/rn2kmp/demo/blob/main/kotlin-multiplatform-app/shared/build.gradle.kts)
 

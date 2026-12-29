@@ -2,7 +2,7 @@
 title: Configuration
 nav: Configuration
 description: Configure the generated package, KMP Maven coordinates and the Kotlin version used by Expo Android.
-order: 6
+order: 7
 ---
 
 ## Generated package

@@ -1,7 +1,7 @@
 ---
 title: From an annotation to a React Native component
 description: How rn2kmp turns a Kotlin composable into a React component, and why React Native keeps control of the app.
-order: 8
+order: 9
 ---
 
 A migration is easier when you can see the whole mechanism. This article follows one annotation from your Kotlin code
@@ -49,6 +49,10 @@ host recomposes the composable.
 
 The generated code uses the React Native New Architecture: TurboModules for functions and Fabric for components.
 On iOS it calls the Objective-C API that Kotlin/Native exports, and on Android it calls the Kotlin artifact.
+
+## What changes in a browser
+
+When the Kotlin module has a JS browser target, RN2KMP adds a browser entry to the same npm package. The browser build resolves that entry and calls the Kotlin/JS output. A Compose component mounts in an HTML host while React owns the surrounding route. The generated TypeScript API still comes from the same model. See how to [configure and run the web target](/docs/web/).
 
 ## Why React Native keeps control
 

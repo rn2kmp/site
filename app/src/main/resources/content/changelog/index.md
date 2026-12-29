@@ -5,6 +5,11 @@ description: Published plugin versions and their changes, with links to the comp
 order: 1
 ---
 
+## 0.3.0
+
+- Generate a browser entry from Kotlin/JS alongside the Android and iOS entries. The same npm package works with [Expo, React Native Web and React DOM](/docs/web/).
+- Expo Router can inspect routes that import RN2KMP during server export. Compose mounts in the browser on web. See [Expo Router troubleshooting](/docs/troubleshooting/#expo-native-build-fails-while-exporting-server-routes).
+
 ## 0.2.0
 
 - Export read-only `StateFlow` properties and functions with `@ReactNativeFlow`. The generated React hooks observe state from an exported Kotlin instance or a top-level declaration on Android and iOS. [Compiler release](https://github.com/rn2kmp/compiler/releases/tag/0.2.0) · [Gradle plugin release](https://github.com/rn2kmp/gradle-plugin/releases/tag/0.2.0)

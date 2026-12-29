@@ -2,7 +2,7 @@
 title: Troubleshooting
 nav: Troubleshooting
 description: Diagnose plugin resolution, missing bindings, Expo builds and native setup on Android and iOS.
-order: 7
+order: 8
 ---
 
 | Symptom | What to check |
@@ -15,6 +15,43 @@ order: 7
 | The generated component cannot be loaded in Expo Go | Expo Go cannot load native code. Use a development build: `npx expo prebuild`, then `npm run ios` or `npm run android`. |
 | A Kotlin version mismatch on Android | Set `kotlinVersion` in `expo-build-properties` to a version compatible with your Kotlin Multiplatform app. |
 | The TypeScript API is out of date | The exported Kotlin API changed. Run the generation task again. |
+
+## Expo native build fails while exporting server routes
+
+If the Android or iOS build logs `Exporting server` and then
+`Cannot read properties of undefined (reading 'getEnforcing')`, check the Expo Router
+[web output mode](https://docs.expo.dev/versions/latest/config/app/#output). With `web.output: "server"`,
+Expo SDK 58 can evaluate a route in Node while preparing the native build. A route that imports a
+native module can fail there because the native TurboModule registry is unavailable.
+
+Regenerate your bindings with RN2KMP 0.3.0 or later so Expo's server export can
+inspect a native-only package without loading its native module. Keep the output mode
+your app needs.
+
+On earlier versions, if your app uses neither API routes nor server rendering, set
+`expo.web.output` to `"single"` in `app.json` or the equivalent app config, then rebuild.
+
+```json
+{
+  "expo": {
+    "web": {
+      "output": "single"
+    }
+  }
+}
+```
+
+If your web app needs server rendering or API routes, keep `"server"` for its web build.
+Expo's `export:embed` accepts `--skip-server` for the native bundle step. Apply it only
+to the native export in your build configuration.
+
+If the **web server** itself responds with HTTP 500 and `window is not defined`, regenerate
+the package with RN2KMP 0.3.0 or later so Skiko's browser setup is skipped on
+the server. The server can evaluate Kotlin/JS functions that do not need browser APIs.
+The Compose host mounts in the browser after the page loads.
+
+On earlier versions, loading RN2KMP with a dynamic import inside a React `useEffect`
+also avoids the error. This fallback displays a placeholder in the server HTML.
 
 ## Expo finds the bridge pod but not the Kotlin pod
 

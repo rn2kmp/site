@@ -7,6 +7,8 @@ order: 2
 
 Start with a React Native app and a Kotlin Multiplatform module. The [installation demo](/examples/#installation-demo) has both projects wired together.
 
+This walkthrough covers Android and iOS. To use the same package in a browser, follow the [web guide](/docs/web/).
+
 ## Requirements
 
 - A **Kotlin Multiplatform module** with an Android target (`com.android.kotlin.multiplatform.library`) and iOS

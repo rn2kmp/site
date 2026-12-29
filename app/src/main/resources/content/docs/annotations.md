@@ -2,7 +2,7 @@
 title: Annotations
 nav: Annotations
 description: See what RN2KMP can export and annotate a first Kotlin function and Compose component.
-order: 4
+order: 5
 ---
 
 ## First exports

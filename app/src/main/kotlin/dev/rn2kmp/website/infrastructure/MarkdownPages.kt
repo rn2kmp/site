@@ -26,6 +26,7 @@ object MarkdownPages {
         "docs/index.md",
         "docs/getting-started.md",
         "docs/installation.md",
+        "docs/web.md",
         "docs/annotations.md",
         "docs/supported-types.md",
         "docs/configuration.md",

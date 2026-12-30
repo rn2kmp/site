@@ -39,6 +39,14 @@ object Site {
      */
     val articles = listOf(
         Article(
+            title = "RN2KMP 0.3.0 brings Kotlin and Compose to React Native Web and React DOM",
+            description = "How RN2KMP generates one npm package for iOS, Android, React Native Web, and React DOM, " +
+                "with the same imports for Kotlin functions and Compose components.",
+            date = "2026-12-30",
+            author = "Nathan Fallet",
+            url = "https://nathanfallet.medium.com/rn2kmp-0-3-0-brings-kotlin-and-compose-to-react-native-web-and-react-dom-b1b91140e0c5",
+        ),
+        Article(
             title = "What a 14× faster home screen teaches us about migrating from React Native to KMP",
             description = "What a warehouse app rewrite revealed about startup performance, and how to " +
                 "measure and migrate one slow screen with RN2KMP.",

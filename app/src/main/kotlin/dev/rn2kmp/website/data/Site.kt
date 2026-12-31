@@ -39,6 +39,14 @@ object Site {
      */
     val articles = listOf(
         Article(
+            title = "Is React Native still a good choice in 2027?",
+            description = "Why AI-assisted development changes the trade-off between React Native's familiar " +
+                "tooling and the cost of maintaining its runtime, native integrations, and dependencies.",
+            date = "2026-12-31",
+            author = "Nathan Fallet",
+            url = "https://nathanfallet.medium.com/is-react-native-still-a-good-choice-in-2027-953ffd3f2456",
+        ),
+        Article(
             title = "RN2KMP 0.3.0 brings Kotlin and Compose to React Native Web and React DOM",
             description = "How RN2KMP generates one npm package for iOS, Android, React Native Web, and React DOM, " +
                 "with the same imports for Kotlin functions and Compose components.",

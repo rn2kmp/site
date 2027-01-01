@@ -39,6 +39,14 @@ object Site {
      */
     val articles = listOf(
         Article(
+            title = "It took us three days to upgrade Expo by one SDK version",
+            description = "What it took to move ControlResell from Expo SDK 53 to 54, from preparing device tests " +
+                "to rebuilding React Native from source on iOS.",
+            date = "2027-01-01",
+            author = "Nathan Fallet",
+            url = "https://nathanfallet.medium.com/it-took-us-three-days-to-upgrade-expo-by-one-sdk-version-7d39b2d7ed22",
+        ),
+        Article(
             title = "Is React Native still a good choice in 2027?",
             description = "Why AI-assisted development changes the trade-off between React Native's familiar " +
                 "tooling and the cost of maintaining its runtime, native integrations, and dependencies.",
